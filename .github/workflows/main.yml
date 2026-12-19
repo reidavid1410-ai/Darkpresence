@@ -7,10 +7,11 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-java@v4
         with: { distribution: temurin, java-version: 21 }
+      - uses: gradle/actions/setup-gradle@v4
+        with: { gradle-version: 8.10.2 }
       - run: |
           unzip -q ./*.zip -d proj
           cd proj
-          chmod +x gradlew
-          ./gradlew build
+          gradle build --no-daemon
       - uses: actions/upload-artifact@v4
         with: { name: darkpresence-jar, path: proj/build/libs/*.jar }
